@@ -7,7 +7,7 @@ site_author: b4ssey
 site_url: https://b4ssey.github.io/oscp-field-manual/
 repo_url: https://github.com/b4ssey/oscp-field-manual
 repo_name: b4ssey/oscp-field-manual
-copyright: "Ekemini (boaz) · for authorised testing & education only"
+copyright: "boaz · for authorised testing & education only"
 
 theme:
   name: material

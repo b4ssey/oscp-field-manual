@@ -1,7 +1,7 @@
 # OSCP Field Manual
 
-I'm **Ekemini** (`boaz` when I'm on a box). This is my working playbook, built the hard way
-across **38 lab hosts** — Linux and Windows — on the road to the OffSec **OSCP**.
+I'm **boaz**. This is my working playbook, built the hard way across **38 lab hosts** —
+Linux and Windows — on the road to the OffSec **OSCP**.
 
 It is not a pile of walkthroughs. It's how *I* approach a box, cut down to the commands and
 decisions that actually moved me forward, organised by vulnerability class and kept
