@@ -3,7 +3,7 @@
 An upload meant for images/docs, coerced into accepting and running server-side code.
 ~7 boxes. Reference: [PayloadsAllTheThings — Upload](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files).
 
-## The bypasses I used
+## Bypasses
 
 **Magic bytes** — prepend a real signature so content checks pass; the `.php` still runs:
 
@@ -37,5 +37,3 @@ web server will execute.
 **Fix (blue team):** validate by decoding/parsing server-side; store uploads outside the
 web root on non-executable storage; randomise names + extension allow-list; disable script
 execution in upload dirs; re-encode images.
-
-*— boaz*

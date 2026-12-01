@@ -93,6 +93,22 @@ john --wordlist=/usr/share/wordlists/rockyou.txt hash.txt
 
 ---
 
+## Exam rhythm (my notes to self)
+
+Last attempt I scored 60. The gap wasn't technique — it was discipline. So:
+
+- **Screenshot the instant I get a flag.** `local.txt`/`proof.txt` with `ip a`/`hostname` in
+  the same frame, into the report template *before* I move on. A flag with no screenshot is
+  zero points.
+- **Time-box each target.** ~90 min with no real progress → rotate to another box and come
+  back. Sunk cost loses exams.
+- **Enumerate wider before digging deeper.** When stuck, I re-run enum and re-read scans I
+  skimmed — the answer is almost always in output I already have.
+- **Low-priv shell = immediate points. Bank it**, screenshot, *then* chase root.
+- **Revert when a box acts weird.** A broken service or a half-run exploit wastes more time
+  than the revert.
+- **Breaks are part of the method.** Eat, walk, come back. Tunnel vision is the real enemy.
+
 ## My defaults, at a glance
 
 | Job | My tool |

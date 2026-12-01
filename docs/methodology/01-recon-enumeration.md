@@ -4,7 +4,7 @@ Enumeration decides the box. Across 38 hosts, almost every foothold came from so
 *found* here — a subdirectory, a forgotten `.git`, a service on a non-standard port, a
 vhost on a TLS cert — not from a clever exploit later. So I spend real time here.
 
-> Placeholders: `TARGET` = box IP, `KALI` = my `tun0` IP.
+> Placeholders: `$TARGET` = box IP, `$KALI` = my `tun0` IP.
 
 ## My opening move: `autorecon`
 

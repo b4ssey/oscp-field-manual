@@ -1,9 +1,9 @@
 # Credential Harvesting & Reuse
 
-My most productive escalation across the whole set (~6 roots, plus most lateral movement).
+The most productive escalation across the whole set (~6 roots, plus most lateral movement).
 Secrets left on the box, reused against root or another user.
 
-## Where I look
+## Where to look
 
 ```bash
 # app configs
@@ -22,7 +22,7 @@ and **free-text DB fields** — notes/comment/reason columns where admins hide p
 
 ```bash
 su root                               # try everything, everywhere
-ssh user@TARGET
+ssh user@$TARGET
 # decode layered obfuscation before assuming it's a hash:
 echo 'Vm0wd2Qy...' | base64 -d | base64 -d
 ```
@@ -37,5 +37,3 @@ Plaintext secrets at rest (disk, DB, logs, memory) plus password reuse across ac
 **Fix (blue team):** no plaintext secrets — use a vault; unique credentials per
 service/account; lock down config/mail/backup permissions; keep secrets off command lines
 (`hidepid`); strong hashing; rotate anything exposed.
-
-*— boaz*

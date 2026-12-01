@@ -1,7 +1,7 @@
 # SQL Injection
 
 ~2 boxes: one login **auth-bypass** (also past a WAF), one unauthenticated
-**data-extraction** that leaked hashes I cracked and reused.
+**data-extraction** that leaked hashes to crack offline and reuse.
 
 ## Auth bypass
 
@@ -34,5 +34,3 @@ User input concatenated into SQL; compounded by crackable hashes and credential 
 **Fix (blue team):** parameterised queries / prepared statements everywhere — the real fix;
 least-privilege DB account; strong salted hashing; WAF and input validation only as extra
 layers.
-
-*— boaz*

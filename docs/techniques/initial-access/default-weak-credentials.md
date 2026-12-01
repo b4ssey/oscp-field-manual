@@ -1,16 +1,16 @@
 # Default, Weak & Reused Credentials
 
 The least glamorous, most reliable foothold — ~11 boxes. An admin panel on a documented
-default, or an unconfigured setup wizard that let me *create* the first admin.
+default, or an unconfigured setup wizard that lets an attacker *create* the first admin.
 
-## What I try
+## What to try
 
 ```bash
 # documented defaults, every login surface (web, DB, file managers, dashboards):
 admin:admin   admin:password   root:root   <vendor defaults>   demo accounts
 ```
 
-- **Unconfigured app?** Walk the first-run/setup wizard and provision my own admin.
+- **Unconfigured app?** Walk the first-run/setup wizard and provision a new admin.
 - **Looted creds?** Reuse them here (and later against `su`/SSH — see
   [credential harvesting](../privilege-escalation/credential-harvesting.md)).
 
@@ -32,5 +32,3 @@ plus password reuse.
 **Fix (blue team):** force credential change on first use; block known-default passwords;
 gate installer/setup flows after provisioning; unique creds per service; MFA on admin;
 alert on default-account logins.
-
-*— boaz*

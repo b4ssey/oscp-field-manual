@@ -1,13 +1,13 @@
 # sudo Misconfiguration
 
-My number-one root path — ~12 of 38 boxes. `sudo -l` lists what I can run as root; if that
+The number-one root path in this set — ~12 of 38 boxes. `sudo -l` lists what the user can run as root; if that
 binary can spawn a shell, read/write arbitrary files, or run a sub-command, it's over.
 
 ```bash
 sudo -l                      # the check. do it first, every box.
 ```
 
-## The recipes I actually used
+## Recipes
 
 Each of these was a real path; all are on [GTFOBins](https://gtfobins.github.io/) under
 *Sudo*. The shape is always: *allowed binary → documented escape → root*.
@@ -20,8 +20,8 @@ sudo systemctl status trre               # systemctl: !sh to escape the less pag
 # gcore <pid>  → dump a root process's memory to recover a plaintext secret
 ```
 
-**Writable target run via sudo.** When sudo let me run a *specific script/manifest I could
-edit* (`app.rb`, `composer.json`, a `Makefile`), I put the shell in the file it runs:
+**Writable target run via sudo.** When sudo allows running a *specific script/manifest the
+user can edit* (`app.rb`, `composer.json`, a `Makefile`), I put the shell in the file it runs:
 
 ```bash
 # e.g. sudo make install  where the Makefile is writable:
@@ -41,5 +41,3 @@ Over-broad sudoers: a GTFOBins-listed binary, a user-writable target script, or 
 **Fix (blue team):** grant the narrowest possible command, never a shell-escapable binary
 or a user-writable script; drop blanket grants; log sudo use and audit sudoers against
 GTFOBins.
-
-*— boaz*

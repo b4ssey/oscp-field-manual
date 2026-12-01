@@ -3,7 +3,7 @@
 Web was my most common way in. This is the order that reliably turned a web service into a
 shell.
 
-> Placeholders: `TARGET` = box IP/host, `KALI` = my IP, `PORT` = listener port.
+> Placeholders: `$TARGET` = box IP/host, `$KALI` = my IP, `$PORT` = listener port.
 
 ## 1. Fingerprint, then directory-bust
 

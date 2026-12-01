@@ -43,5 +43,3 @@ cmdkey /list                 # stored credentials
 - Patch, and don't expose remoting/management ports to untrusted networks.
 - Tighten service and file ACLs; quote service paths; disable AlwaysInstallElevated.
 - Credential hygiene (LAPS for local admin, no stored plaintext secrets).
-
-*— boaz*

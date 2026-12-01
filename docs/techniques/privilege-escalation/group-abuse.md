@@ -7,9 +7,9 @@ Membership in a powerful group is root by another name — and `sudo -l` won't s
 id            # watch for: disk, docker, lxd, adm, shadow, video
 ```
 
-## The one I hit: `disk` → raw filesystem read
+## `disk` → raw filesystem read
 
-The `disk` group let me read the raw block device with `debugfs` and pull `/etc/shadow`
+The `disk` group allows reading the raw block device with `debugfs` to pull `/etc/shadow`
 straight off it, bypassing file permissions — then crack root offline:
 
 ```bash
@@ -30,5 +30,3 @@ for convenience.
 **Fix (blue team):** treat `disk`/`docker`/`lxd`/`shadow` membership as granting root —
 don't assign it without need; audit group membership; use rootless/brokered container
 access; strong `/etc/shadow` hashing.
-
-*— boaz*

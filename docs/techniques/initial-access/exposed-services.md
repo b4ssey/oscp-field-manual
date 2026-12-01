@@ -26,5 +26,3 @@ boundary, often high-privileged.
 **Fix (blue team):** bind to localhost/private interfaces; require auth on every service
 incl. internal; disable dangerous features (program-exec, module-load); least-privilege
 accounts; segment behind VPN/mTLS; inventory listening ports and alert on new exposure.
-
-*— boaz*

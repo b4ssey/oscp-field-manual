@@ -8,8 +8,8 @@ service (initial access, straight to SYSTEM).
 
 - **.NET remoting / `BinaryFormatter`** on a high TCP port accepted a gadget that executed
   on deserialize. Service ran as `NT AUTHORITY\SYSTEM` → instant full compromise, no privesc.
-- **Python `pickle`** — a root RPC service unpickled my input; a crafted object ran code,
-  which I used to rewrite a privileged file
+- **Python `pickle`** — a root RPC service unpickled attacker input; a crafted object ran
+  code, used to rewrite a privileged file
   ([writable sensitive files](../privilege-escalation/writable-sensitive-files.md)).
 
 ```python
@@ -31,5 +31,3 @@ trust boundary.
 **Fix (blue team):** never deserialize untrusted data with `pickle`/`BinaryFormatter`/native
 Java; use JSON with schemas + type allow-lists; sign/MAC blobs that must cross a boundary;
 bind RPC to localhost + auth; least-privilege service account.
-
-*— boaz*

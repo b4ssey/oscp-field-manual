@@ -53,5 +53,3 @@ fingerprint any specific target. No host names, flags, or solutions are included
 - **Patch management** alone neutralises the ~20 known-CVE footholds.
 - **Verify-before-fire** (benign file read / out-of-band callback) saved the most time and
   separated "exploit failed" from "shell/routing failed."
-
-*— boaz*

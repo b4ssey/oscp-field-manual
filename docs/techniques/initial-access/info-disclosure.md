@@ -1,6 +1,6 @@
 # Information Disclosure
 
-No exploit — the box handed me the foothold. ~3 boxes: an exposed source repo, anonymous
+No exploit needed — the box hands over the foothold. ~3 boxes: an exposed source repo, anonymous
 file access, verbose logs.
 
 ## The sources that paid off
@@ -33,5 +33,3 @@ with secrets in plaintext.
 **Fix (blue team):** block `/.git` and keep VCS metadata out of web roots; disable anonymous
 FTP (prefer SFTP); scrub secrets from logs and keep logs non-web-reachable; no plaintext
 secrets at rest; secret-scanning in CI.
-
-*— boaz*

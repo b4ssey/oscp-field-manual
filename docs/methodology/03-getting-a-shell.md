@@ -3,7 +3,7 @@
 Code execution isn't a shell yet. This is how I turn a payload into a stable session I can
 actually work from.
 
-> Placeholders: `TARGET` = box, `KALI` = my IP, `PORT` = listener port.
+> Placeholders: `$TARGET` = box, `$KALI` = my IP, `$PORT` = listener port.
 
 ## Catch it with `rlwrap`
 
@@ -11,10 +11,10 @@ My listener on every box. `rlwrap` gives the caught shell readline history and a
 which makes the next steps far less painful:
 
 ```bash
-rlwrap -r nc -nlvp PORT
+rlwrap -r nc -nlvp $PORT
 ```
 
-**Rotate `PORT`.** When a reverse shell doesn't call back, it's usually egress filtering,
+**Rotate `$PORT`.** When a reverse shell doesn't call back, it's usually egress filtering,
 not a broken exploit — I keep a couple of known-good outbound ports (`80`, `443`, `8080`)
 in reserve and retry before abandoning a confirmed execution vector.
 

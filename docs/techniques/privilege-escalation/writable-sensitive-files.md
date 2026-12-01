@@ -1,6 +1,6 @@
 # Writable Sensitive Files
 
-A security-critical file I can write (directly, or via another flaw) = self-granted root.
+A security-critical file that is writable (directly, or via another flaw) = self-granted root.
 Check the crown jewels early. ~2 boxes.
 
 ```bash
@@ -10,7 +10,7 @@ find /etc -writable -type f 2>/dev/null
 
 ## World-writable `/etc/passwd`
 
-Add a second UID-0 user with a password hash I control, then switch to it:
+Add a second UID-0 user with a known password hash, then switch to it:
 
 ```bash
 openssl passwd -1 -salt boaz password123          # make a hash
@@ -22,7 +22,7 @@ su boaz          # uid=0(root)
 
 On one box a root-run service with a deserialization bug
 ([deserialization](../initial-access/deserialization.md)) was coerced into overwriting
-`/etc/sudoers`, granting me unrestricted sudo.
+`/etc/sudoers`, granting unrestricted sudo.
 
 ## Root cause & fix
 
@@ -31,5 +31,3 @@ Wrong permissions on a critical file, or a privileged process that can be made t
 **Fix (blue team):** `/etc/passwd 0644`, `/etc/shadow 0640 root:shadow`,
 `/etc/sudoers 0440 root:root`; FIM with alerting; patch the flaws that let services write
 where they shouldn't; consider `chattr +i` and MAC (SELinux/AppArmor).
-
-*— boaz*

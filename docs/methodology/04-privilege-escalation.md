@@ -3,7 +3,7 @@
 Low-priv shell in hand. This is the order I enumerate — cheapest and highest-hitting first.
 Work it top to bottom; I rarely got past step 4 before finding the path.
 
-> Placeholders: `TARGET` = box, `KALI` = my IP, `PORT` = listener port.
+> Placeholders: `$TARGET` = box, `$KALI` = my IP, `$PORT` = listener port.
 
 ## 1. Who am I, what can I already do?
 
