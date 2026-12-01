@@ -1,0 +1,83 @@
+site_name: OSCP Field Manual
+site_description: >-
+  A technique-level offensive-security playbook distilled from 38 compromised lab hosts,
+  pairing each attack pattern with its root cause and defensive remediation.
+site_author: b4ssey
+# Update this to your Pages URL after the first deploy:
+site_url: https://b4ssey.github.io/oscp-field-manual/
+repo_url: https://github.com/b4ssey/oscp-field-manual
+repo_name: b4ssey/oscp-field-manual
+copyright: "For educational and defensive purposes only."
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - tables
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Statistics: stats.md
+  - Methodology:
+      - Recon & Enumeration: methodology/01-recon-enumeration.md
+      - Web Foothold: methodology/02-web-foothold.md
+      - Post-Exploitation & PrivEsc: methodology/03-post-exploitation-privesc.md
+  - Initial Access:
+      - Known-CVE RCE: techniques/initial-access/known-cve-rce.md
+      - Default & Weak Credentials: techniques/initial-access/default-weak-credentials.md
+      - File-Upload Bypass: techniques/initial-access/file-upload-bypass.md
+      - File Inclusion (LFI/RFI): techniques/initial-access/file-inclusion-lfi-rfi.md
+      - SQL Injection: techniques/initial-access/sql-injection.md
+      - Command Injection: techniques/initial-access/command-injection.md
+      - Deserialization: techniques/initial-access/deserialization.md
+      - Exposed Services: techniques/initial-access/exposed-services.md
+      - Information Disclosure: techniques/initial-access/info-disclosure.md
+  - Privilege Escalation:
+      - sudo Misconfiguration: techniques/privilege-escalation/sudo-misconfiguration.md
+      - SUID / SGID: techniques/privilege-escalation/suid-sgid.md
+      - Cron & Scheduled Tasks: techniques/privilege-escalation/cron-scheduled-tasks.md
+      - Linux Capabilities: techniques/privilege-escalation/linux-capabilities.md
+      - Credential Harvesting: techniques/privilege-escalation/credential-harvesting.md
+      - Writable Services & Scripts: techniques/privilege-escalation/writable-services-scripts.md
+      - SSH Key Recovery: techniques/privilege-escalation/ssh-key-recovery.md
+      - Group Abuse: techniques/privilege-escalation/group-abuse.md
+      - Writable Sensitive Files: techniques/privilege-escalation/writable-sensitive-files.md
+      - Internal-Service Pivot: techniques/privilege-escalation/internal-service-pivot.md
+  - Windows: techniques/windows/README.md
