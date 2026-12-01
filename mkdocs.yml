@@ -61,6 +61,8 @@ nav:
       - 02 · Web & Foothold: methodology/02-web-foothold.md
       - 03 · Getting a Shell: methodology/03-getting-a-shell.md
       - 04 · Privilege Escalation: methodology/04-privilege-escalation.md
+      - 05 · Active Directory: methodology/05-active-directory.md
+      - 06 · Pivoting & Transfers: methodology/06-pivoting-and-transfers.md
   - Initial Access:
       - Known-CVE RCE: techniques/initial-access/known-cve-rce.md
       - Default & Weak Credentials: techniques/initial-access/default-weak-credentials.md
