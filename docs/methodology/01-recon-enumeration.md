@@ -56,6 +56,10 @@ whole second application once it's in `/etc/hosts`.
 - **Save everything** (`-oA` / autorecon's output tree). You will re-read scans.
 - **One loot file per box.** Every credential and hash goes in it, and gets tried
   everywhere. Reuse was my most productive pattern across the whole set.
+- **Don't chase cosmetic scan noise.** A full-port scan once spat repeated nmap timing
+  warnings (`adjust_timeouts2 ... Ignoring time`) under VPN latency — harmless; the scan
+  still completed with full coverage. Tell cosmetic tooling warnings apart from real
+  failures before restarting anything.
 
 → next: [Web Foothold](02-web-foothold.md)
 

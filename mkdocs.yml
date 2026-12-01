@@ -84,4 +84,3 @@ nav:
       - Group Abuse: techniques/privilege-escalation/group-abuse.md
       - Writable Sensitive Files: techniques/privilege-escalation/writable-sensitive-files.md
       - Internal-Service Pivot: techniques/privilege-escalation/internal-service-pivot.md
-  - Windows: techniques/windows/README.md
