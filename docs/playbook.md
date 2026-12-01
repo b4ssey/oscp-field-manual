@@ -89,7 +89,7 @@ john --wordlist=/usr/share/wordlists/rockyou.txt hash.txt
 - Mail: `/var/mail/*`, `/var/spool/mail/*`
 - History & keys: `~/.bash_history`, `~/.ssh/`, `.git` histories (even deleted secrets)
 - **Reuse every credential against every service and every user.** This was my single most
-  productive habit across 38 boxes.
+  productive habit across 39 boxes.
 
 ---
 

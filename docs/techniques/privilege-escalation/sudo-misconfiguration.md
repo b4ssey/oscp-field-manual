@@ -1,6 +1,6 @@
 # sudo Misconfiguration
 
-The number-one root path in this set — ~12 of 38 boxes. `sudo -l` lists what the user can run as root; if that
+The number-one root path in this set — ~12 of 39 boxes. `sudo -l` lists what the user can run as root; if that
 binary can spawn a shell, read/write arbitrary files, or run a sub-command, it's over.
 
 ```bash

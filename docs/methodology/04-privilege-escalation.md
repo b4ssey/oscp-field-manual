@@ -9,7 +9,7 @@ Work it top to bottom; I rarely got past step 4 before finding the path.
 
 ```bash
 id
-sudo -l            # the single highest-value check — root on ~12 of my 38 boxes
+sudo -l            # the single highest-value check — root on ~12 of my 39 boxes
 groups             # unusual group (disk, docker, lxd, adm) is its own path
 ```
 

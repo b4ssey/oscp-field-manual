@@ -1,7 +1,7 @@
 # Aggregate Statistics
 
-Across **38 lab hosts** (37 Linux, 1 Windows). A single host usually exhibits more than one
-technique, so category counts overlap and are not meant to sum to 38. Numbers are
+Across **39 lab hosts** (37 Linux, 2 Windows). A single host usually exhibits more than one
+technique, so category counts overlap and are not meant to sum to 39. Numbers are
 approximate groupings by dominant vector and are intended to show *breadth*, not to
 fingerprint any specific target. No host names, flags, or solutions are included.
 
@@ -10,8 +10,8 @@ fingerprint any specific target. No host names, flags, or solutions are included
 | Platform | Hosts |
 |---|---:|
 | Linux | 37 |
-| Windows | 1 |
-| **Total** | **38** |
+| Windows | 2 |
+| **Total** | **39** |
 
 ## Initial access — dominant vector
 
@@ -41,7 +41,8 @@ fingerprint any specific target. No host names, flags, or solutions are included
 | Linux capabilities (`cap_setuid`) | 1 |
 | Supplementary-group abuse (`disk` → `debugfs`) | 1 |
 | Internal-service pivot (tunnelled) | 1 |
-| Service already running as root (no escalation needed) | 5 |
+| Windows token privileges (`SeImpersonate` → potato) | 1 |
+| Service already running as root/SYSTEM (no escalation needed) | 5 |
 
 ## Cross-cutting themes
 

@@ -23,7 +23,7 @@ autorecon  →  map vhost in /etc/hosts  →  ID exact version  →  find the Po
 
 ## What kept working
 
-Counts across all 38 hosts; a box usually has more than one.
+Counts across all 39 hosts; a box usually has more than one.
 
 | Initial access | Hosts | Privilege escalation | Hosts |
 |---|---:|---|---:|

@@ -1,6 +1,6 @@
 # OSCP Field Manual
 
-My working playbook, built the hard way across **38 lab hosts** — Linux and Windows — on
+My working playbook, built the hard way across **39 lab hosts** — Linux and Windows — on
 the road to the OffSec **OSCP**.
 
 It is not a pile of walkthroughs. It's how *I* approach a box, cut down to the commands and
@@ -21,7 +21,7 @@ how I work.
   phase by phase (recon → web → shell → privesc).
 - **[Techniques](techniques/initial-access/known-cve-rce.md)** — one page per bug class,
   with the command template and the fix.
-- **[Statistics](stats.md)** — what actually came up, across all 38 boxes.
+- **[Statistics](stats.md)** — what actually came up, across all 39 boxes.
 
 ## How I work (the short version)
 
@@ -33,7 +33,7 @@ autorecon  →  map vhost in /etc/hosts  →  ID exact version  →  find the Po
 
 ## What kept working
 
-Counts are across all 38 hosts; a box usually has more than one, so these don't sum to 38.
+Counts are across all 39 hosts; a box usually has more than one, so these don't sum to 39.
 Full breakdown on the [Statistics](stats.md) page.
 
 | Initial access | Hosts | | Privilege escalation | Hosts |

@@ -1,6 +1,6 @@
 # 01 · Recon & Enumeration
 
-Enumeration decides the box. Across 38 hosts, almost every foothold came from something I
+Enumeration decides the box. Across 39 hosts, almost every foothold came from something I
 *found* here — a subdirectory, a forgotten `.git`, a service on a non-standard port, a
 vhost on a TLS cert — not from a clever exploit later. So I spend real time here.
 
