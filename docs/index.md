@@ -51,5 +51,3 @@ Full breakdown on the [Statistics](stats.md) page.
 
 Offensive Security · Penetration Testing · Vulnerability Assessment · Application Security ·
 Linux · Windows · OWASP Top 10 · Exploit Development · Privilege Escalation · Bash · Python
-
-*— boaz*
