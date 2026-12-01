@@ -1,44 +1,41 @@
-# Privilege Escalation — Credential Harvesting & Reuse
+# Credential Harvesting & Reuse
 
-One of the most productive patterns in the whole set (~6 hosts reached root this way, and
-many more used it for lateral movement). Secrets left on the host were recovered and reused
-against `root` or another user.
+My most productive escalation across the whole set (~6 roots, plus most lateral movement).
+Secrets left on the box, reused against root or another user.
 
-## Where credentials were found
+## Where I look
 
-- **Application config files** under `/var/www` (`database.php`, `config.php`,
-  `connect.php`, `.env`) — plaintext DB/service passwords, frequently reused for `root`.
-- **Mail spools** — `/var/mail/`, `/var/spool/mail/` held plaintext passwords and
-  operational notes left by administrators.
-- **Service / embedded databases** — a plaintext root password stored in an SMTP property;
-  user passwords (sometimes double-Base64 "obfuscated") in application DB tables.
-- **Backup logs** — a root password inadvertently printed in a tool's processing warning.
-- **Process memory** — dumping a running password-manager process (via a sudo-allowed
-  `gcore`) exposed the plaintext root password.
-- **Free-text DB fields** — passwords hidden in notes/comment/reason columns, not the
-  obvious user table.
-- **Running processes** — `pspy` caught a root `mysqldump` with credentials on its
-  command line.
+```bash
+# app configs
+cat /var/www/**/{config,database,connect}.php .env wp-config.php 2>/dev/null
+# mail spools — plaintext passwords and admin notes
+cat /var/mail/* /var/spool/mail/* 2>/dev/null
+# history, keys, and git (even deleted secrets)
+cat ~/.bash_history; ls -la ~/.ssh; git -C /path log -p 2>/dev/null
+```
 
-## Lessons learned
+Also hit: service/embedded DBs (a root password in an SMTP property), backup logs (a root
+password printed in a processing warning), process memory (`gcore` on a password manager),
+and **free-text DB fields** — notes/comment/reason columns where admins hide passwords.
 
-- Maintain one running list of every credential/hash and **try each against every service
-  and user** (`su`, SSH, DB, app). Reuse was the recurring win.
-- Look past the obvious columns — check secondary tables and free-text fields.
-- Decode layered obfuscation (e.g. double-Base64) rather than assuming it's a hash.
+## What makes it pay off
 
-## Root cause
+```bash
+su root                               # try everything, everywhere
+ssh user@TARGET
+# decode layered obfuscation before assuming it's a hash:
+echo 'Vm0wd2Qy...' | base64 -d | base64 -d
+```
 
-Plaintext secrets stored on disk, in databases, in logs, in process memory, and in config;
-plus password reuse across accounts and services.
+The habit: one loot file per box, and **every credential tried against every service and
+every user**. Reuse, not cracking, is usually the win.
 
-## Defensive remediation
+## Root cause & fix
 
-- **No plaintext secrets at rest** — use a secrets manager / vault; inject at runtime.
-- **Unique credentials per service and account**; eliminate reuse (this breaks the chain).
-- **Restrict file permissions** on config, mail spools, and backups; keep secrets out of
-  logs and out of command lines (use config files/env, and protected process listings
-  — `hidepid`).
-- **Hash stored passwords** with a strong algorithm; never store recoverable passwords.
-- **Rotate** anything that could have been exposed; monitor for credential-stuffing-style
-  internal reuse.
+Plaintext secrets at rest (disk, DB, logs, memory) plus password reuse across accounts.
+
+**Fix (blue team):** no plaintext secrets — use a vault; unique credentials per
+service/account; lock down config/mail/backup permissions; keep secrets off command lines
+(`hidepid`); strong hashing; rotate anything exposed.
+
+*— boaz*

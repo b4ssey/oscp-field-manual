@@ -1,71 +1,55 @@
 # OSCP Field Manual
 
-A technique-level playbook distilled from **38 compromised lab hosts** (Linux & Windows),
-built end-to-end in preparation for the OffSec **OSCP** certification.
+I'm **Ekemini** (`boaz` when I'm on a box). This is my working playbook, built the hard way
+across **38 lab hosts** — Linux and Windows — on the road to the OffSec **OSCP**.
 
-This site is deliberately **not** a collection of per-box walkthroughs. It is a reusable
-methodology organised by *vulnerability class*, pairing each offensive technique with the
-**root cause** and the **defensive remediation** that closes it — the full loop: recon →
-exploitation → post-exploitation → *how you'd stop it*.
+It is not a pile of walkthroughs. It's how *I* approach a box, cut down to the commands and
+decisions that actually moved me forward, organised by vulnerability class and kept
+deliberately compact. I wrote it to pass the exam with it open — and to show, honestly,
+how I work.
 
 !!! note "Scope & ethics"
-    Everything here was performed in isolated, authorised lab environments against
-    intentionally vulnerable targets. No target names, flags, hashes, credentials, or
-    step-by-step solutions for any specific machine are published. All commands use
-    placeholder values (`TARGET`, `10.10.10.10`).
+    Everything here was done in isolated, authorised lab environments against intentionally
+    vulnerable targets. No box names, flags, hashes, credentials, or step-by-step solutions
+    for any specific machine. Commands use placeholders (`TARGET`, `KALI`, `PORT`) and are
+    general technique — the kind you'll find on GTFOBins or HackTricks.
 
-## Why this exists
+## Start here
 
-Working 38 hosts back to back, the same handful of patterns kept reappearing under
-different packaging. A CMS with default credentials is the same finding whichever product
-it is; a writable root cron job is the same finding whatever language the script is in.
-This manual captures those recurring patterns once, cleanly, so they become a checklist
-rather than a rediscovery every time — and documents the control that would have prevented
-each one.
+- **[The Playbook](playbook.md)** — my whole process on one page. The thing I keep open.
+- **[Methodology](methodology/01-recon-enumeration.md)** — the same process in depth,
+  phase by phase (recon → web → shell → privesc).
+- **[Techniques](techniques/initial-access/known-cve-rce.md)** — one page per bug class,
+  with the command template and the fix.
+- **[Statistics](stats.md)** — what actually came up, across all 38 boxes.
 
-## Technique frequency at a glance
+## How I work (the short version)
 
-Counts are across all 38 hosts; a single host often exhibits more than one vector, so
-totals are not mutually exclusive. Full breakdown on the [Statistics](stats.md) page.
+```text
+autorecon  →  map vhost in /etc/hosts  →  ID exact version  →  find the PoC
+   →  deliver RCE  →  catch with `rlwrap -r nc -nlvp PORT`  →  stabilise
+   →  linpeas / sudo -l / SUID / getcap / pspy  →  GTFOBins  →  john the loot  →  flag
+```
 
-### Initial access
+## What kept working
 
-| Vector | Hosts |
-|---|---:|
-| Known-CVE RCE in a web app / service | ~20 |
-| Default / weak / reused credentials | ~11 |
-| File-upload restriction bypass | ~7 |
-| Local / Remote File Inclusion (LFI/RFI) | ~6 |
-| Exposed unauthenticated service | ~4 |
-| Command injection | ~3 |
-| Information disclosure (`.git`, FTP, logs, config) | ~3 |
-| SQL injection | ~2 |
-| Insecure deserialization | ~2 |
+Counts are across all 38 hosts; a box usually has more than one, so these don't sum to 38.
+Full breakdown on the [Statistics](stats.md) page.
 
-### Privilege escalation
+| Initial access | Hosts | | Privilege escalation | Hosts |
+|---|---:|---|---|---:|
+| Known-CVE RCE | ~20 | | `sudo` misconfig | ~12 |
+| Default / weak creds | ~11 | | Credential reuse | ~6 |
+| File-upload bypass | ~7 | | Writable service / script | ~6 |
+| LFI / RFI | ~6 | | SUID / SGID | ~4 |
+| Exposed service | ~4 | | Cron / scheduled | ~4 |
+| Command injection | ~3 | | SSH key recovery | ~3 |
+| Info disclosure | ~3 | | Capabilities / group / writable file | ~4 |
+| SQLi · deserialization | ~2·2 | | Service ran as root (direct) | ~5 |
 
-| Vector | Hosts |
-|---|---:|
-| `sudo` misconfiguration (GTFOBins-style) | ~12 |
-| Credential harvesting & reuse | ~6 |
-| Writable service unit / scheduled script | ~6 |
-| SUID / SGID binary abuse | ~4 |
-| Cron / scheduled-task injection | ~4 |
-| SSH private-key recovery | ~3 |
-| Writable sensitive file (`/etc/passwd`, sudoers) | ~2 |
-| Linux capabilities (`cap_setuid`) | ~1 |
-| Supplementary-group abuse (`disk` → `debugfs`) | ~1 |
-| Internal-service pivot (tunnelled) | ~1 |
-| Service already running as root (direct) | ~5 |
-
-## Where to start
-
-- **[Methodology](methodology/01-recon-enumeration.md)** — the repeatable process, in order.
-- **[Initial Access](techniques/initial-access/known-cve-rce.md)** — how the perimeter fell.
-- **[Privilege Escalation](techniques/privilege-escalation/sudo-misconfiguration.md)** — how root/SYSTEM fell.
-- **[Statistics](stats.md)** — the aggregate breakdown.
-
-## Skills demonstrated
+## Skills
 
 Offensive Security · Penetration Testing · Vulnerability Assessment · Application Security ·
 Linux · Windows · OWASP Top 10 · Exploit Development · Privilege Escalation · Bash · Python
+
+*— boaz*

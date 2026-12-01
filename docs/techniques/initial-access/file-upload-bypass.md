@@ -1,41 +1,41 @@
-# Initial Access — File-Upload Restriction Bypass
+# File-Upload Restriction Bypass
 
-Observed on ~7 hosts. An authenticated (or unauthenticated) upload feature that was meant
-to accept images/documents was coerced into accepting and executing server-side code.
+An upload meant for images/docs, coerced into accepting and running server-side code.
+~7 boxes. Reference: [PayloadsAllTheThings — Upload](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files).
 
-## Bypass techniques used
+## The bypasses I used
 
-- **Magic-byte spoofing.** Prepend a valid file signature to a web shell so content checks
-  pass while the server still executes the real extension:
-  - PNG → `\x89PNG`
-  - GIF → `GIF89a`
-  - JPEG → `\xFF\xD8\xFF`
-- **Alternate executable extensions** where `.php` is blocked: `.phtml`, `.php5`, etc.
-- **Archive extraction abuse.** Upload a crafted ZIP that extracts a shell into a
-  web-reachable path, or combine with a wrapper (see below).
-- **`zip://` / PHP wrapper execution.** When an upload directory blocks direct execution,
-  reference a shell packaged inside an uploaded archive via the `zip://` wrapper through an
-  LFI entry point. (Overlaps with [LFI/RFI](file-inclusion-lfi-rfi.md).)
-- **Intercept-and-modify** the request in a proxy to target the real web root directly.
+**Magic bytes** — prepend a real signature so content checks pass; the `.php` still runs:
 
-## Lesson learned
+```php
+GIF89a
+<?php system($_GET['c']); ?>          // also: \x89PNG  or  \xFF\xD8\xFF (JPEG)
+```
 
-Read the application's own upload-handling source first (e.g. via an LFI + PHP filter
-source dump). Knowing *exactly* how the file is renamed, stored, and whether it is scrubbed
-turns guesswork into a one-shot payload.
+**Alternate extensions** when `.php` is blocked: `.phtml`, `.php5`, `.phar`.
 
-## Root cause
+**Intercept & rewrite** the request in Burp to drop the shell into the real web root.
 
-Upload validation based on client-controlled signals (extension, `Content-Type`, magic
-bytes) rather than server-side guarantees, combined with an upload directory from which the
-web server will execute scripts.
+**Archive / `zip://`** — when the upload dir won't execute directly, package a shell in a
+ZIP and reach it through an LFI with the `zip://` wrapper (see
+[LFI/RFI](file-inclusion-lfi-rfi.md)).
 
-## Defensive remediation
+## Do this first
 
-- **Validate server-side by decoding/parsing**, not by trusting the extension or MIME.
-- **Store uploads outside the web root**, or on storage that cannot execute code; serve
-  them through a handler that sets a non-executable content type.
-- **Randomise stored filenames** and strip/deny dangerous extensions with an allow-list.
-- **Disable script execution** in upload directories (web-server config: no PHP handler).
-- **Re-encode images** server-side (which destroys embedded payloads) and scan archives;
-  never extract untrusted archives into web-reachable locations.
+Read the app's upload handler (via LFI + PHP filter) before firing — knowing exactly how it
+renames/stores/scrubs the file turns guessing into a one-shot:
+
+```bash
+curl "http://$TARGET/index.php?file=php://filter/convert.base64-encode/resource=upload.php"
+```
+
+## Root cause & fix
+
+Validation on client-controlled signals (extension, MIME, magic bytes) + an upload dir the
+web server will execute.
+
+**Fix (blue team):** validate by decoding/parsing server-side; store uploads outside the
+web root on non-executable storage; randomise names + extension allow-list; disable script
+execution in upload dirs; re-encode images.
+
+*— boaz*

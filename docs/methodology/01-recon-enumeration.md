@@ -1,59 +1,62 @@
-# Methodology — Recon & Enumeration
+# 01 · Recon & Enumeration
 
-> Placeholders: `TARGET` = target IP, `10.10.10.10` = example address, `tun0` = VPN interface.
+Enumeration decides the box. Across 38 hosts, almost every foothold came from something I
+*found* here — a subdirectory, a forgotten `.git`, a service on a non-standard port, a
+vhost on a TLS cert — not from a clever exploit later. So I spend real time here.
 
-Enumeration is the phase that decides the engagement. Across the lab set, nearly every
-foothold came from something found in this phase rather than a clever exploit — a
-subdirectory, a forgotten `.git`, a non-standard port, a virtual host on a TLS cert.
+> Placeholders: `TARGET` = box IP, `KALI` = my `tun0` IP.
 
-## 1. Full port sweep first
+## My opening move: `autorecon`
 
-Never trust a top-1000 scan. Several footholds lived on non-standard ports (web apps on
-high ports, databases on shifted ports, management consoles on `8xxx`/`9xxx`).
-
-```bash
-# Fast all-ports, then targeted service/version scan on what's open
-nmap -p- --min-rate 2000 -T4 TARGET -oA scans/allports
-nmap -sC -sV -p <open_ports> TARGET -oA scans/services
-```
-
-**Lesson learned:** a reverse-shell callback that fails on a custom port is often an
-egress/routing problem, not a broken exploit. Keep a couple of known-good outbound ports
-(80/443/8080) in reserve before abandoning a confirmed execution vector.
-
-## 2. Web enumeration
-
-For every HTTP/HTTPS service:
+`autorecon` is the first command I run on every box. It drives nmap across all ports and
+kicks off per-service enumeration while I start reading.
 
 ```bash
-whatweb http://TARGET
-gobuster dir -u http://TARGET -w <wordlist> -x php,txt,html,zip -t 50
+autorecon $TARGET
 ```
 
-- **Never stop at the default landing page.** A stock "It works!" / default page frequently
-  masks a real application under a subdirectory. Always run directory discovery.
-- **Inspect TLS certificates for virtual hosts.** A hostname in a cert (e.g.
-  `teams.internal.tld`) can reveal an entirely different application once added to
-  `/etc/hosts`.
-- **Don't trust front-end links.** Hardcoded links sometimes point at external or wrong
-  hosts; navigate directly to `TARGET:<port>/<path>`.
-- Identify the exact **product and version** — then map it to known CVEs. Many footholds
-  were simply "identify version → match the correct CVE." Verify the *patched-in* version
-  boundary, not the release year.
+Under the hood it runs a full, aggressive nmap — the shape I'd otherwise type by hand:
 
-## 3. Service enumeration (non-web)
+```bash
+nmap -vv --reason -Pn -T4 -sV -sC --version-all -A --osscan-guess -p- $TARGET \
+  -oN scans/_full_tcp.txt
+```
 
-- **FTP:** always try anonymous login; pull logs and config files. Switch to **passive**
-  mode immediately if transfers stall behind NAT.
-- **Databases (MySQL/PostgreSQL/Redis):** test default/blank credentials. Exposed data
-  stores repeatedly led to code execution or credential recovery.
-- **RPC / message queues / remoting services:** unusual high ports (`4505/4506`, `17001`,
-  RPC endpoints) are worth researching by name — they are often the intended path.
+**Always `-p-`.** Several footholds lived on non-standard ports — web apps on high ports,
+databases shifted off their defaults, admin consoles on `8xxx`/`9xxx`. A top-1000 scan
+would have missed them.
 
-## 4. Enumeration hygiene
+## Map the vhost immediately
 
-- Save all scan output to files (`-oA`) — you will re-read them.
-- Keep a per-host notes template (enumeration / website / shell / local exploits /
-  post-exploitation / lessons) so nothing is lost between sessions.
-- Record every credential and hash you find in one place; **credential reuse across
-  services was one of the single most productive patterns** in the whole set.
+Many apps only render (or only reveal the real site) under their hostname. The target IP
+usually resolves to a `.offsec` / `.lab` name — add it before touching the web service:
+
+```bash
+echo "$TARGET  target.offsec" | sudo tee -a /etc/hosts
+```
+
+Check TLS certificates too — a hostname in a cert (`teams.something.tld`) can expose a
+whole second application once it's in `/etc/hosts`.
+
+## Triage what's open
+
+- **HTTP/S** → [web foothold](02-web-foothold.md). Fingerprint product **and exact
+  version**.
+- **FTP** → always try anonymous; pull logs/configs; switch to **passive** if transfers
+  stall behind NAT.
+- **Databases** (MySQL/PostgreSQL/Redis) → test default/blank creds; exposed stores led
+  straight to RCE or credential recovery more than once.
+- **RPC / message queues / remoting** on odd high ports (`4505/4506`, `17001`, RPC) → look
+  them up by name. They're often the intended path.
+
+## Habits that saved me time
+
+- **Never stop at the default landing page.** A stock "It works!" page repeatedly hid a
+  real app under a subdirectory — always directory-bust.
+- **Save everything** (`-oA` / autorecon's output tree). You will re-read scans.
+- **One loot file per box.** Every credential and hash goes in it, and gets tried
+  everywhere. Reuse was my most productive pattern across the whole set.
+
+→ next: [Web Foothold](02-web-foothold.md)
+
+*— boaz*

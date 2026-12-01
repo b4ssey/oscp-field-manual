@@ -1,37 +1,36 @@
-# Initial Access — Default, Weak & Reused Credentials
+# Default, Weak & Reused Credentials
 
-Observed on ~11 hosts. The least glamorous and most reliable foothold: an administrative
-interface left on a documented default (`admin:admin`, vendor defaults, demo accounts) or
-an unconfigured setup wizard that let an attacker *create* the first admin.
+The least glamorous, most reliable foothold — ~11 boxes. An admin panel on a documented
+default, or an unconfigured setup wizard that let me *create* the first admin.
 
-## The pattern
+## What I try
 
-1. Identify the product and look up its documented default credentials.
-2. Try defaults on every login surface (web admin, DB, file managers, dashboards).
-3. If the app is **unconfigured**, use the first-run/setup wizard to provision an admin.
-4. From admin access, escalate to RCE via the app's own features (see
-   [file upload](file-upload-bypass.md), template editors, authenticated-RCE CVEs).
+```bash
+# documented defaults, every login surface (web, DB, file managers, dashboards):
+admin:admin   admin:password   root:root   <vendor defaults>   demo accounts
+```
 
-## Variants seen
+- **Unconfigured app?** Walk the first-run/setup wizard and provision my own admin.
+- **Looted creds?** Reuse them here (and later against `su`/SSH — see
+  [credential harvesting](../privilege-escalation/credential-harvesting.md)).
 
-- Vendor default admin credentials never changed.
-- Demo/sample accounts shipped with the application left enabled.
-- A fresh install exposing its setup wizard to the network (attacker becomes admin).
-- Credentials recovered from one component **reused** to log into another (and later into
-  `root` — see [credential harvesting](../privilege-escalation/credential-harvesting.md)).
+From admin, escalate to RCE via the app's own features: [file upload](file-upload-bypass.md),
+template editors, or an authenticated-RCE CVE.
 
-## Root cause
+Brute only as a last resort, and narrowly:
 
-Software shipped with well-known default credentials or an open first-run state, deployed
-without a hardening step; plus password reuse across services and accounts.
+```bash
+hydra -l admin -P /usr/share/wordlists/rockyou.txt $TARGET http-post-form \
+  "/login:user=^USER^&pass=^PASS^:Invalid"
+```
 
-## Defensive remediation
+## Root cause & fix
 
-- **Force credential change on first use**; block known-default passwords at the app level.
-- **Gate setup/installer flows** — they must not be reachable once provisioned, and never
-  from an untrusted network.
-- **Unique credentials per service**; no reuse between app, database, and OS accounts.
-- **MFA** on administrative interfaces.
-- **Monitoring:** alert on logins using default/service account names and on first-run
-  wizard access post-deployment.
-- Enforce via configuration management so every deployment is hardened identically.
+Software shipped with known defaults or an open first-run state, deployed without hardening;
+plus password reuse.
+
+**Fix (blue team):** force credential change on first use; block known-default passwords;
+gate installer/setup flows after provisioning; unique creds per service; MFA on admin;
+alert on default-account logins.
+
+*— boaz*

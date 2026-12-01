@@ -1,38 +1,31 @@
-# Privilege Escalation — Linux Capabilities
+# Linux Capabilities
 
-Observed on 1 host. Linux capabilities split root's power into units that can be granted to
-a single binary. A capability on the wrong binary is equivalent to root.
+Capabilities split root's power into pieces that can be granted to one binary — and the
+binary keeps no SUID bit, so it's easy to miss. Enumerate it as its own step. 1 box.
 
-## Pattern exploited
+```bash
+getcap -r / 2>/dev/null
+```
 
-- **`cap_setuid` on a language interpreter.** A Python interpreter carried `cap_setuid+ep`,
-  letting it call `setuid(0)` and then execute a shell as root:
+## The one I hit: `cap_setuid` on an interpreter
 
-  ```bash
-  getcap -r / 2>/dev/null                       # enumerate capabilities
-  # interpreter with cap_setuid → set uid 0, then spawn a shell (GTFOBins pattern)
-  ```
+A Python binary carried `cap_setuid+ep`, so it could set UID 0 and drop me a root shell
+([GTFOBins](https://gtfobins.github.io/) *Capabilities*):
 
-Other high-risk capabilities to check for include `cap_setgid`, `cap_dac_read_search`
-(arbitrary file read), `cap_dac_override`, and `cap_sys_admin`.
+```bash
+# /usr/bin/python3.x = cap_setuid+ep
+./python3 -c 'import os; os.setuid(0); os.system("/bin/sh")'
+```
 
-## Lesson learned
+Others worth checking for: `cap_setgid`, `cap_dac_read_search` (arbitrary file read),
+`cap_dac_override`, `cap_sys_admin`.
 
-Capabilities are easy to miss because the binary has no SUID bit. Enumerate them
-explicitly with `getcap -r /` as a distinct step from the SUID sweep.
+## Root cause & fix
 
-## Root cause
+A powerful capability on a scriptable, general-purpose binary (interpreter, network tool) =
+unrestricted privilege.
 
-A powerful capability granted to a general-purpose, scriptable binary (interpreters,
-network tools) instead of a narrowly scoped program — effectively unrestricted privilege.
+**Fix (blue team):** never grant capabilities to interpreters; give the minimum capability
+only to a small, purpose-built helper; audit with `getcap -r /`; FIM on capability changes.
 
-## Defensive remediation
-
-- **Never grant capabilities to interpreters or multi-purpose tools.** If a program needs
-  elevated power, give it the *minimum* capability and only if it cannot be scripted into a
-  shell.
-- **Audit regularly:** `getcap -r / ` as part of host hardening; remove anything
-  unexplained.
-- Prefer a small, purpose-built helper (reviewed, no shell surface) over adding a
-  capability to something like `python`.
-- File-integrity monitoring to detect new capabilities being set.
+*— boaz*

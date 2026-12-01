@@ -23,11 +23,18 @@ Distinguish cosmetic tooling warnings from real failures before restarting work.
 
 ## Core Windows privilege-escalation checklist (reference)
 
-- Service account privileges: `whoami /priv` — look for `SeImpersonate`/`SeAssignPrimaryToken`
-  (potato-family), `SeBackup`, `SeRestore`, `SeDebug`.
+```powershell
+whoami /priv                 # SeImpersonate/SeAssignPrimaryToken → potato family
+whoami /groups
+systeminfo                   # patch level → kernel-exploit candidates
+cmdkey /list                 # stored credentials
+```
+
+- `SeImpersonate`/`SeAssignPrimaryToken` → PrintSpoofer / Potato.
 - Unquoted service paths and weak service/file ACLs (`accesschk`).
-- AlwaysInstallElevated, stored credentials (`cmdkey /list`, registry, DPAPI).
+- AlwaysInstallElevated, stored credentials (registry, DPAPI).
 - Scheduled tasks and writable binaries run by higher-privileged accounts.
+- Run [winPEAS](https://github.com/peass-ng/PEASS-ng) as the sweep.
 
 ## Defensive remediation (Windows-specific)
 
@@ -36,3 +43,5 @@ Distinguish cosmetic tooling warnings from real failures before restarting work.
 - Patch, and don't expose remoting/management ports to untrusted networks.
 - Tighten service and file ACLs; quote service paths; disable AlwaysInstallElevated.
 - Credential hygiene (LAPS for local admin, no stored plaintext secrets).
+
+*— boaz*

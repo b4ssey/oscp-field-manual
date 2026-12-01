@@ -54,11 +54,13 @@ plugins:
 
 nav:
   - Home: index.md
+  - The Playbook: playbook.md
   - Statistics: stats.md
   - Methodology:
-      - Recon & Enumeration: methodology/01-recon-enumeration.md
-      - Web Foothold: methodology/02-web-foothold.md
-      - Post-Exploitation & PrivEsc: methodology/03-post-exploitation-privesc.md
+      - 01 · Recon & Enumeration: methodology/01-recon-enumeration.md
+      - 02 · Web & Foothold: methodology/02-web-foothold.md
+      - 03 · Getting a Shell: methodology/03-getting-a-shell.md
+      - 04 · Privilege Escalation: methodology/04-privilege-escalation.md
   - Initial Access:
       - Known-CVE RCE: techniques/initial-access/known-cve-rce.md
       - Default & Weak Credentials: techniques/initial-access/default-weak-credentials.md
