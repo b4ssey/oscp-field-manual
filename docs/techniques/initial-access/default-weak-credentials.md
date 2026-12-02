@@ -24,6 +24,9 @@ hydra -l admin -P /usr/share/wordlists/rockyou.txt $TARGET http-post-form \
   "/login:user=^USER^&pass=^PASS^:Invalid"
 ```
 
+Technique, tooling and wordlists:
+[HackTricks — Brute Force](https://book.hacktricks.wiki/en/generic-methodologies-and-resources/brute-force.html).
+
 ## Root cause & fix
 
 Software shipped with known defaults or an open first-run state, deployed without hardening;

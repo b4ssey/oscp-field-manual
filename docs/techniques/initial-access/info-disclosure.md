@@ -13,6 +13,9 @@ ftp $TARGET            # user: anonymous ; then `passive` + `get`
 # verbose logs / configs → plaintext DB and service creds, even a root password in a warning
 ```
 
+For reconstructing an exposed `.git`:
+[PayloadsAllTheThings — Insecure Source Code Management](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Insecure%20Source%20Code%20Management).
+
 ## Habit
 
 Compress and exfiltrate large artefacts for **offline** analysis rather than grepping over a

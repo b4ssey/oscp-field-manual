@@ -33,6 +33,9 @@ Catch it with `rlwrap -r nc -nlvp $PORT` → shell as SYSTEM.
 **OS matters:** JuicyPotato works up to ~Server 2016; on newer builds use **PrintSpoofer**
 or **RoguePotato** instead. Pick the CLSID to match the target OS.
 
+CLSID lists and the full potato family:
+[HackTricks — Windows Local Privilege Escalation](https://book.hacktricks.wiki/en/windows-hardening/windows-local-privilege-escalation/index.html).
+
 ## Root cause & fix
 
 A service runs under an account granted `SeImpersonate`, so any code execution in that

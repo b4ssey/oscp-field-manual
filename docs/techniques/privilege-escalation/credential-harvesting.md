@@ -14,6 +14,9 @@ cat /var/mail/* /var/spool/mail/* 2>/dev/null
 cat ~/.bash_history; ls -la ~/.ssh; git -C /path log -p 2>/dev/null
 ```
 
+Fuller checklist of where secrets hide:
+[HackTricks — Linux Privilege Escalation](https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html).
+
 Also hit: service/embedded DBs (a root password in an SMTP property), backup logs (a root
 password printed in a processing warning), process memory (`gcore` on a password manager),
 and **free-text DB fields** — notes/comment/reason columns where admins hide passwords.

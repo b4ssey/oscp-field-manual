@@ -22,6 +22,9 @@ su root
 Other group → root paths worth knowing: `docker`/`lxd` (mount the host, container → host
 root), `shadow` (read hashes), `adm` (read logs/secrets).
 
+Full group-to-root reference:
+[HackTricks — Interesting Groups (Linux PE)](https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/interesting-groups-linux-pe/index.html).
+
 ## Root cause & fix
 
 A user placed in a group whose powers equal root (raw device, container control), usually

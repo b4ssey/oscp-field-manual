@@ -10,6 +10,9 @@ User input reaching an OS command (or a library that shells out) → direct exec
 %0a id          # newline, when the field strips ; and |
 ```
 
+More operator, encoding and filter-bypass variants:
+[PayloadsAllTheThings — Command Injection](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Command%20Injection).
+
 Aim at the **exact backend endpoint** that invokes the command, not the site root — on one
 box the homepage was static frontend and the bug lived on the generation endpoint (`/pdf`).
 

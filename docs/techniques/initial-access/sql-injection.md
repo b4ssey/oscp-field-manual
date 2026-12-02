@@ -12,7 +12,9 @@ admin'-- -
 ```
 
 A WAF is a speed bump — alternate operators, case/encoding, and logic variants get a
-working payload through. Recovered values were Base64 — decode after extraction.
+working payload through — the variant list lives in
+[PayloadsAllTheThings — SQL Injection](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/SQL%20Injection).
+Recovered values were Base64 — decode after extraction.
 
 ## Extraction → reuse
 

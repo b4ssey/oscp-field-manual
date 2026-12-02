@@ -20,6 +20,9 @@ class E:
 payload = pickle.dumps(E())
 ```
 
+Gadget chains per platform (.NET, Java, Python):
+[PayloadsAllTheThings — Insecure Deserialization](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Insecure%20Deserialization).
+
 Odd high ports labelled "remoting"/"RPC" are worth identifying by protocol — often the
 highest-impact path, and the service account is usually over-privileged.
 
